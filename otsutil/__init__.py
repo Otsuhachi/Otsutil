@@ -20,6 +20,7 @@ from .funcs import (
     is_type,
     iter_sub_paths,
     load_json,
+    path_to_text,
     read_lines,
     same_path,
     save_json,
@@ -36,7 +37,7 @@ otsutil - 汎用的なユーティリティパッケージ
 スレッドセーフなコレクション、タイマーなどの便利なツールを提供する。
 """
 
-__version__ = "2.0.0"
+__version__ = "2.1.0"
 
 
 __all__ = [
@@ -69,6 +70,7 @@ __all__ = [
     "is_type",
     "iter_sub_paths",
     "load_json",
+    "path_to_text",
     "read_lines",
     "same_path",
     "save_json",

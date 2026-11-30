@@ -105,21 +105,22 @@ funcsモジュールでは以下の関数が定義されています。
 
 | 関数名 | 概要 |
 | :---: | :--- |
-| **deduplicate** | シーケンスから重複を取り除き、順序を保持したまま元の型（`list`/`tuple`）で返す。 |
-| **get_sub_paths** | ディレクトリ内を探索し、ワイルドカードや拡張子による高度なフィルタリングを適用して子パスを一覧取得する。 |
-| **is_all_type** | 反復可能オブジェクトの全ての要素が、指定した型であるか判定する。 |
-| **is_dict_key_type** | `dict[K, Any]`か検証する。 |
-| **is_dict_type** | `dict[K, V]`か検証する。 |
-| **is_dict_value_type** | `dict[K, V]`か検証する。 |
-| **is_type** | オブジェクトが指定した型であるか判定する（`None` 許容判定などを含む）。 |
-| **iter_sub_paths** | `get_sub_paths`のイテレータ版。 |
-| **load_json** | `JSON` ファイルを読み込む。親ディレクトリがない場合は作成し、ファイルがない場合はデフォルト値を返します。 |
-| **read_lines** | ファイルを1行ずつ読み出すジェネレータ。改行コードの自動除去やエンコーディング指定が可能です。 |
-| **same_path** | パス群が（相対/絶対に関わらず）物理的に同じ場所を指しているか判定する。 |
-| **save_json** | オブジェクトを `JSON` 形式で保存する。 |
-| **setup_path** | パスを `Path` オブジェクトとして整備し、必要に応じて親ディレクトリを生成して利用可能な状態にする。 |
-| **str_to_path** | 文字列を `pathlib.Path` に変換する。 |
-| **write_lines** | 反復可能な文字列データを1行ずつファイルに書き出す。 |
+| **deduplicate** | Iterableから重複を取り除き、順序を保持したまま元の型（`frozenset`/`set`/`tuple`/`deque`/`list`）で返す。 |
+| **get_sub_paths** | ディレクトリ内を探索し、ワイルドカードや拡張子によるフィルタリングを適用して子パスを一覧取得する。 |
+| **is_all_type** | Collectionの全要素が指定した型であるか判定する（`TypeGuard`）。 |
+| **is_dict_key_type** | 辞書のキーが全て指定した型であるか検証する（`TypeGuard`）。 |
+| **is_dict_type** | 辞書型かつキー・値がそれぞれ指定した型であるか検証する（`TypeGuard`）。 |
+| **is_dict_value_type** | 辞書の値が全て指定した型であるか検証する（`TypeGuard`）。 |
+| **is_type** | オブジェクトが指定した型であるか判定する（`None` 許容判定や `isinstance` 切り替えに対応）。 |
+| **iter_sub_paths** | `get_sub_paths` のイテレータ版。 |
+| **load_json** | JSONファイルを読み込む（`expect_type` による型検証や `json.load` 向け追加引数に対応）。 |
+| **path_to_text** | `Path` を `/` 区切りの文字列に変換する（末尾 `/` の除去オプションあり）。 |
+| **read_lines** | ファイルを1行ずつ読み出すジェネレータ（空白行無視、右端空白保持、空白文字のみの空行扱いに対応）。 |
+| **same_path** | パス群が実体として同一か判定する。 |
+| **save_json** | データをJSON形式でファイルに書き出す（`mode` `"w"`/`"x"` 指定や `json.dump` 向け追加引数に対応）。 |
+| **setup_path** | パスを `Path` 化し、必要に応じて親ディレクトリや対象ディレクトリを作成する。 |
+| **str_to_path** | 文字列やパスを `pathlib.Path` に変換する（`resolve` 指定に対応）。 |
+| **write_lines** | Iterableの各要素を1行ずつ書き出す（`mode` `"w"`/`"a"`/`"x"` や `end_with_blank_line` に対応）。 |
 
 ---
 
